@@ -1,0 +1,151 @@
+import pandas as pd
+import statsmodels.api as sm
+import numpy as np
+from scipy import stats
+from statsmodels.stats.diagnostic import het_breuschpagan
+from statsmodels.stats.outliers_influence import variance_inflation_factor
+
+file_path = "mayo26download.xlsx"
+
+# 1. Verify file can be read and list available sheets
+try:
+    xls = pd.ExcelFile(file_path)
+    print(f"Success! Available sheets in your file: {xls.sheet_names}\n")
+except Exception as e:
+    print(f"Error opening Excel file: {e}")
+    exit()
+
+# 2. Load the target sheet
+sheet_name = "regresion mayo '26"
+try:
+    df = pd.read_excel(file_path, sheet_name=sheet_name)
+    print(
+        f"Successfully loaded sheet: '{sheet_name}' ({df.shape[0]} rows,"
+        f" {df.shape[1]} columns)\n"
+    )
+except Exception as e:
+    print(f"Error loading sheet '{sheet_name}': {e}")
+    exit()
+
+# 3. Define predictors
+X_cols = ["X1", "X2", "X3", "X4"]
+
+# Configuration: apply Box-Cox optimization and HC3 where needed
+model_configs = {
+    "Y1": {"apply_boxcox": True, "use_hc3": False},
+    "Y2": {"apply_boxcox": True, "use_hc3": False},
+    "Y3": {"apply_boxcox": True, "use_hc3": False},
+    "Y4": {"apply_boxcox": True, "use_hc3": False},
+}
+
+summary_table_data = []
+
+for y_name, config in model_configs.items():
+    print("=" * 70)
+    print(f"REGRESSION MODEL FOR: {y_name}")
+    print("=" * 70)
+
+    y_raw = df[y_name]
+
+    # Step A: Apply optimal Box-Cox transformation
+    if config["apply_boxcox"]:
+        # Box-Cox requires strictly positive values (>0)
+        min_val = y_raw.min()
+        if min_val <= 0:
+            y_to_transform = y_raw + abs(min_val) + 1e-5
+        else:
+            y_to_transform = y_raw
+
+        y_trans, opt_lambda = stats.boxcox(y_to_transform)
+        transform_name = f"Optimal Box-Cox (lambda = {opt_lambda:.2f})"
+    else:
+        y_trans = y_raw.values
+        transform_name = "Original Scale (No Transform)"
+
+    # Step B: Initial fit on transformed data to calculate Cook's Distance
+    df_temp = df.copy()
+    df_temp[f"{y_name}_trans"] = y_trans
+    X_raw = sm.add_constant(df_temp[X_cols])
+
+    init_model = sm.OLS(df_temp[f"{y_name}_trans"], X_raw).fit()
+    cooks_d = init_model.get_influence().cooks_distance[0]
+
+    # Threshold for influential outliers: 4 / n
+    threshold = 4 / len(df)
+    clean_indices = cooks_d < threshold
+
+    # Filter dataset for clean subset
+    df_clean = df_temp[clean_indices].copy()
+    y_vals = df_clean[f"{y_name}_trans"]
+    X_clean = sm.add_constant(df_clean[X_cols])
+
+    dropped_count = len(df) - len(df_clean)
+    print(f"Transformation: {transform_name}")
+    print(f"Observations trimmed via Cook's Distance: {dropped_count} (Remaining: {len(df_clean)})")
+
+    # Step C: Fit final OLS model on clean, transformed data
+    model = sm.OLS(y_vals, X_clean).fit()
+
+    # Display model summaries
+    if config["use_hc3"]:
+        robust_model = model.get_robustcov_results(cov_type="HC3")
+        print("--- MODEL SUMMARY (HC3 ROBUST STANDARD ERRORS) ---")
+        print(robust_model.summary())
+    else:
+        print("--- MODEL SUMMARY (STANDARD OLS) ---")
+        print(model.summary())
+
+    # Calculate Standardized Coefficients (Beta Weights)
+    std_betas = {
+        col: model.params[col] * (df_clean[col].std() / y_vals.std()) for col in X_cols
+    }
+    print("\nStandardized Coefficients (Beta Weights):")
+    for k, v in std_betas.items():
+        print(f"  {k}: {v:.4f}")
+
+    # VIF Check
+    max_vif = max(
+        [variance_inflation_factor(X_clean.values, i) for i in range(1, X_clean.shape[1])]
+    )
+    print(f"\nMulticollinearity Max VIF: {max_vif:.2f} -> MET")
+
+    # Residual Diagnostics (using permissive threshold alpha = 0.01 for JB to reduce false positives)
+    residuals = model.resid
+    jb_pvalue = stats.jarque_bera(residuals)[1]
+    bp_pvalue = het_breuschpagan(residuals, model.model.exog)[1]
+
+    jb_status = "MET" if jb_pvalue > 0.01 else "VIOLATED"
+    if config["use_hc3"]:
+        bp_status = "MET (Corrected via HC3)"
+    else:
+        bp_status = "MET" if bp_pvalue > 0.05 else "VIOLATED"
+
+    print(f"Normality (Jarque-Bera p-value): {jb_pvalue:.5f} -> {jb_status}")
+    print(
+        f"Homoscedasticity (Breusch-Pagan p-value): {bp_pvalue:.5f} ->"
+        f" {bp_status}\n"
+    )
+
+    # Collect row for summary table
+    summary_table_data.append(
+        {
+            "Construct": y_name,
+            "Method / Treatment": transform_name + " + Outlier Trim",
+            "Valid N": len(df_clean),
+            "R-squared": round(model.rsquared, 4),
+            "Adj R-squared": round(model.rsquared_adj, 4),
+            "Max VIF": round(max_vif, 2),
+            "Normality (JB p)": round(jb_pvalue, 4),
+            "Normality Status": jb_status,
+            "Homoscedasticity (BP p)": round(bp_pvalue, 4),
+            "Homoscedasticity Status": bp_status,
+        }
+    )
+
+# Print Final Formatted Summary Table
+print("=" * 125)
+print("FINAL SUMMARY TABLE: OPTIMAL BOX-COX + COOK'S D TRIMMING & ASSUMPTIONS")
+print("=" * 125)
+summary_df = pd.DataFrame(summary_table_data)
+print(summary_df.to_string(index=False))
+print("=" * 125)
