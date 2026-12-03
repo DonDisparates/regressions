@@ -1,0 +1,255 @@
+WORKBOOK: 2. EDOMEX.xlsx
+WORKSHEET: Regresión mayo ‘25 (EDOMEX)
+ORIGINAL OBSERVATIONS: 46
+
+======================================================================
+REGRESSION MODEL FOR: Y1
+======================================================================
+Transformation: Optimal Box-Cox (lambda = 0.0258)
+Box-Cox shift: 0.000000
+Cook's Distance threshold: 0.086957
+Observations removed: 1
+Remaining observations: 45
+
+--- MODEL SUMMARY (STANDARD OLS) ---
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:               Y1_trans   R-squared:                       0.481
+Model:                            OLS   Adj. R-squared:                  0.430
+Method:                 Least Squares   F-statistic:                     9.286
+Date:                Thu, 29 Oct 2026   Prob (F-statistic):           2.10e-05
+Time:                        02:55:48   Log-Likelihood:                -36.146
+No. Observations:                  45   AIC:                             82.29
+Df Residuals:                      40   BIC:                             91.32
+Df Model:                           4                                         
+Covariance Type:            nonrobust                                         
+==============================================================================
+                 coef    std err          t      P>|t|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          1.7916      0.260      6.887      0.000       1.266       2.317
+X1             0.0060      0.009      0.690      0.494      -0.012       0.024
+X2            -0.0033      0.004     -0.844      0.404      -0.011       0.005
+X3             0.0483      0.012      3.910      0.000       0.023       0.073
+X4             0.0014      0.008      0.165      0.870      -0.016       0.018
+==============================================================================
+Omnibus:                        2.925   Durbin-Watson:                   1.689
+Prob(Omnibus):                  0.232   Jarque-Bera (JB):                2.334
+Skew:                          -0.558   Prob(JB):                        0.311
+Kurtosis:                       3.025   Cond. No.                         141.
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+
+Standardized Coefficients (Beta Weights):
+  X1: 0.1034
+  X2: -0.1061
+  X3: 0.5747
+  X4: 0.0220
+
+[Assumption 1] Multicollinearity
+Maximum VIF: 1.7300
+Status: MET
+
+[Assumption 2] Normality of Residuals
+Jarque-Bera p-value: 0.31128
+Jarque-Bera status: MET
+Shapiro-Wilk p-value: 0.35935
+Shapiro-Wilk status: MET
+
+[Assumption 3] Homoscedasticity
+Breusch-Pagan p-value: 0.74857
+Status: MET
+HC3 applied: NO
+
+======================================================================
+REGRESSION MODEL FOR: Y2
+======================================================================
+Transformation: Optimal Box-Cox (lambda = 0.9911)
+Box-Cox shift: 0.000000
+Cook's Distance threshold: 0.086957
+Observations removed: 6
+Remaining observations: 40
+
+--- MODEL SUMMARY (STANDARD OLS) ---
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:               Y2_trans   R-squared:                       0.598
+Model:                            OLS   Adj. R-squared:                  0.552
+Method:                 Least Squares   F-statistic:                     13.01
+Date:                Thu, 29 Oct 2026   Prob (F-statistic):           1.36e-06
+Time:                        02:55:48   Log-Likelihood:                -108.32
+No. Observations:                  40   AIC:                             226.6
+Df Residuals:                      35   BIC:                             235.1
+Df Model:                           4                                         
+Covariance Type:            nonrobust                                         
+==============================================================================
+                 coef    std err          t      P>|t|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          2.6965      1.873      1.440      0.159      -1.106       6.499
+X1            -0.0518      0.073     -0.714      0.480      -0.199       0.095
+X2            -0.0551      0.043     -1.296      0.204      -0.142       0.031
+X3             0.0625      0.097      0.645      0.523      -0.134       0.259
+X4             0.3638      0.072      5.061      0.000       0.218       0.510
+==============================================================================
+Omnibus:                        1.706   Durbin-Watson:                   2.538
+Prob(Omnibus):                  0.426   Jarque-Bera (JB):                1.083
+Skew:                          -0.399   Prob(JB):                        0.582
+Kurtosis:                       3.118   Cond. No.                         141.
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+
+Standardized Coefficients (Beta Weights):
+  X1: -0.1129
+  X2: -0.1456
+  X3: 0.0933
+  X4: 0.7372
+
+[Assumption 1] Multicollinearity
+Maximum VIF: 2.1733
+Status: MET
+
+[Assumption 2] Normality of Residuals
+Jarque-Bera p-value: 0.58179
+Jarque-Bera status: MET
+Shapiro-Wilk p-value: 0.62056
+Shapiro-Wilk status: MET
+
+[Assumption 3] Homoscedasticity
+Breusch-Pagan p-value: 0.63169
+Status: MET
+HC3 applied: NO
+
+======================================================================
+REGRESSION MODEL FOR: Y3
+======================================================================
+Transformation: Optimal Box-Cox (lambda = 0.5900)
+Box-Cox shift: 0.000000
+Cook's Distance threshold: 0.086957
+Observations removed: 5
+Remaining observations: 41
+
+--- MODEL SUMMARY (HC3 ROBUST SE) ---
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:               Y3_trans   R-squared:                       0.551
+Model:                            OLS   Adj. R-squared:                  0.501
+Method:                 Least Squares   F-statistic:                     17.35
+Date:                Thu, 29 Oct 2026   Prob (F-statistic):           5.15e-08
+Time:                        02:55:48   Log-Likelihood:                -74.986
+No. Observations:                  41   AIC:                             160.0
+Df Residuals:                      36   BIC:                             168.5
+Df Model:                           4                                         
+Covariance Type:                  HC3                                         
+==============================================================================
+                 coef    std err          t      P>|t|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          0.8663      0.692      1.253      0.218      -0.536       2.269
+X1            -0.0019      0.028     -0.067      0.947      -0.060       0.056
+X2            -0.0096      0.215     -0.045      0.964      -0.445       0.426
+X3             0.0955      0.050      1.904      0.065      -0.006       0.197
+X4             0.0793      0.039      2.022      0.051      -0.000       0.159
+==============================================================================
+Omnibus:                        0.894   Durbin-Watson:                   2.093
+Prob(Omnibus):                  0.640   Jarque-Bera (JB):                0.577
+Skew:                          -0.290   Prob(JB):                        0.750
+Kurtosis:                       2.974   Cond. No.                         139.
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+
+Standardized Coefficients (Beta Weights):
+  X1: -0.0109
+  X2: -0.0641
+  X3: 0.3877
+  X4: 0.4243
+
+[Assumption 1] Multicollinearity
+Maximum VIF: 1.9216
+Status: MET
+
+[Assumption 2] Normality of Residuals
+Jarque-Bera p-value: 0.74953
+Jarque-Bera status: MET
+Shapiro-Wilk p-value: 0.84929
+Shapiro-Wilk status: MET
+
+[Assumption 3] Homoscedasticity
+Breusch-Pagan p-value: 0.02186
+Status: VIOLATED
+HC3 applied: YES
+HC3 robust standard errors applied due to detected heteroscedasticity.
+
+======================================================================
+REGRESSION MODEL FOR: Y4
+======================================================================
+Transformation: Optimal Box-Cox (lambda = 1.3937)
+Box-Cox shift: 0.000000
+Cook's Distance threshold: 0.086957
+Observations removed: 4
+Remaining observations: 42
+
+--- MODEL SUMMARY (STANDARD OLS) ---
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:               Y4_trans   R-squared:                       0.585
+Model:                            OLS   Adj. R-squared:                  0.541
+Method:                 Least Squares   F-statistic:                     13.06
+Date:                Thu, 29 Oct 2026   Prob (F-statistic):           9.99e-07
+Time:                        02:55:48   Log-Likelihood:                -215.71
+No. Observations:                  42   AIC:                             441.4
+Df Residuals:                      37   BIC:                             450.1
+Df Model:                           4                                         
+Covariance Type:            nonrobust                                         
+==============================================================================
+                 coef    std err          t      P>|t|      [0.025      0.975]
+------------------------------------------------------------------------------
+const         23.0784     20.476      1.127      0.267     -18.409      64.566
+X1            -0.8620      0.809     -1.065      0.294      -2.501       0.777
+X2            -0.1602      0.478     -0.335      0.739      -1.129       0.808
+X3            -1.1492      1.026     -1.120      0.270      -3.229       0.931
+X4             4.9817      0.794      6.274      0.000       3.373       6.591
+==============================================================================
+Omnibus:                        3.703   Durbin-Watson:                   2.212
+Prob(Omnibus):                  0.157   Jarque-Bera (JB):                3.111
+Skew:                           0.667   Prob(JB):                        0.211
+Kurtosis:                       2.978   Cond. No.                         144.
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+
+Standardized Coefficients (Beta Weights):
+  X1: -0.1719
+  X2: -0.0370
+  X3: -0.1594
+  X4: 0.9266
+
+[Assumption 1] Multicollinearity
+Maximum VIF: 2.3223
+Status: MET
+
+[Assumption 2] Normality of Residuals
+Jarque-Bera p-value: 0.21106
+Jarque-Bera status: MET
+Shapiro-Wilk p-value: 0.03917
+Shapiro-Wilk status: VIOLATED
+
+[Assumption 3] Homoscedasticity
+Breusch-Pagan p-value: 0.56718
+Status: MET
+HC3 applied: NO
+
+=============================================================================================================================
+FINAL SUMMARY TABLE
+OPTIMAL BOX-COX + COOK'S DISTANCE + HC3 IF NEEDED
+=============================================================================================================================
+Construct                                       Method  Removed N  Valid N  R-squared  Adj R-squared  Max VIF  JB p-value Normality  Shapiro p-value  BP p-value Homoscedasticity HC3
+       Y1 Optimal Box-Cox (lambda = 0.0258) + Cook's D          1       45     0.4815         0.4296     1.73     0.31128       MET          0.35935     0.74857              MET  NO
+       Y2 Optimal Box-Cox (lambda = 0.9911) + Cook's D          6       40     0.5979         0.5520     2.17     0.58179       MET          0.62056     0.63169              MET  NO
+       Y3 Optimal Box-Cox (lambda = 0.5900) + Cook's D          5       41     0.5507         0.5008     1.92     0.74953       MET          0.84929     0.02186         VIOLATED YES
+       Y4 Optimal Box-Cox (lambda = 1.3937) + Cook's D          4       42     0.5854         0.5406     2.32     0.21106       MET          0.03917     0.56718              MET  NO
+=============================================================================================================================

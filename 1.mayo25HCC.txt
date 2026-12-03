@@ -1,0 +1,185 @@
+Success! Available sheets in your file: ["regresion mayo '25 (hombres)"]
+
+Successfully loaded sheet: 'regresion mayo '25 (hombres)' (93 rows, 9 columns)
+
+======================================================================
+REGRESSION MODEL FOR: Y1 [Original Scale (No Transform)]
+======================================================================
+--- MODEL SUMMARY (STANDARD OLS) ---
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                     Y1   R-squared:                       0.370
+Model:                            OLS   Adj. R-squared:                  0.341
+Method:                 Least Squares   F-statistic:                     12.91
+Date:                Wed, 28 Oct 2026   Prob (F-statistic):           2.59e-08
+Time:                        15:10:13   Log-Likelihood:                -342.52
+No. Observations:                  93   AIC:                             695.0
+Df Residuals:                      88   BIC:                             707.7
+Df Model:                           4                                         
+Covariance Type:            nonrobust                                         
+==============================================================================
+                 coef    std err          t      P>|t|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          0.3328      4.144      0.080      0.936      -7.903       8.568
+X1             0.1598      0.115      1.394      0.167      -0.068       0.388
+X2             0.0170      0.078      0.218      0.828      -0.138       0.172
+X3             0.6909      0.139      4.961      0.000       0.414       0.968
+X4             0.1036      0.105      0.987      0.326      -0.105       0.312
+==============================================================================
+Omnibus:                        2.276   Durbin-Watson:                   2.132
+Prob(Omnibus):                  0.320   Jarque-Bera (JB):                2.273
+Skew:                           0.334   Prob(JB):                        0.321
+Kurtosis:                       2.625   Cond. No.                         201.
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+
+Standardized Coefficients (Beta Weights):
+  X1: 0.1384
+  X2: 0.0197
+  X3: 0.4965
+  X4: 0.0908
+
+Multicollinearity Max VIF: 1.40 -> MET
+Normality (Jarque-Bera p-value): 0.32096 -> MET
+Homoscedasticity (Breusch-Pagan p-value): 0.76969 -> MET
+
+======================================================================
+REGRESSION MODEL FOR: Y2 [Original Scale (No Transform)]
+======================================================================
+--- MODEL SUMMARY (HC3 ROBUST STANDARD ERRORS) ---
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                     Y2   R-squared:                       0.301
+Model:                            OLS   Adj. R-squared:                  0.269
+Method:                 Least Squares   F-statistic:                     5.453
+Date:                Wed, 28 Oct 2026   Prob (F-statistic):           0.000572
+Time:                        15:10:13   Log-Likelihood:                -268.80
+No. Observations:                  93   AIC:                             547.6
+Df Residuals:                      88   BIC:                             560.3
+Df Model:                           4                                         
+Covariance Type:                  HC3                                         
+==============================================================================
+                 coef    std err          t      P>|t|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          7.9784      2.337      3.414      0.001       3.335      12.622
+X1             0.0393      0.069      0.567      0.572      -0.098       0.177
+X2            -0.1164      0.055     -2.118      0.037      -0.226      -0.007
+X3             0.0679      0.087      0.779      0.438      -0.105       0.241
+X4             0.1590      0.061      2.589      0.011       0.037       0.281
+==============================================================================
+Omnibus:                        5.385   Durbin-Watson:                   2.040
+Prob(Omnibus):                  0.068   Jarque-Bera (JB):                5.472
+Skew:                          -0.583   Prob(JB):                       0.0648
+Kurtosis:                       2.770   Cond. No.                         201.
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+
+Standardized Coefficients (Beta Weights):
+  X1: 0.0791
+  X2: -0.3138
+  X3: 0.1136
+  X4: 0.3244
+
+Multicollinearity Max VIF: 1.40 -> MET
+Normality (Jarque-Bera p-value): 0.06482 -> MET
+Homoscedasticity (Breusch-Pagan p-value): 0.00235 -> MET (Corrected via HC3)
+
+======================================================================
+REGRESSION MODEL FOR: Y3 [Original Scale (No Transform)]
+======================================================================
+--- MODEL SUMMARY (STANDARD OLS) ---
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                     Y3   R-squared:                       0.347
+Model:                            OLS   Adj. R-squared:                  0.317
+Method:                 Least Squares   F-statistic:                     11.68
+Date:                Wed, 28 Oct 2026   Prob (F-statistic):           1.19e-07
+Time:                        15:10:13   Log-Likelihood:                -270.96
+No. Observations:                  93   AIC:                             551.9
+Df Residuals:                      88   BIC:                             564.6
+Df Model:                           4                                         
+Covariance Type:            nonrobust                                         
+==============================================================================
+                 coef    std err          t      P>|t|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          2.3551      1.920      1.227      0.223      -1.460       6.171
+X1             0.0143      0.053      0.269      0.788      -0.091       0.120
+X2            -0.0537      0.036     -1.482      0.142      -0.126       0.018
+X3             0.2329      0.065      3.610      0.001       0.105       0.361
+X4             0.1465      0.049      3.013      0.003       0.050       0.243
+==============================================================================
+Omnibus:                        1.426   Durbin-Watson:                   1.912
+Prob(Omnibus):                  0.490   Jarque-Bera (JB):                1.463
+Skew:                          -0.234   Prob(JB):                        0.481
+Kurtosis:                       2.602   Cond. No.                         201.
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+
+Standardized Coefficients (Beta Weights):
+  X1: 0.0273
+  X2: -0.1367
+  X3: 0.3679
+  X4: 0.2822
+
+Multicollinearity Max VIF: 1.40 -> MET
+Normality (Jarque-Bera p-value): 0.48123 -> MET
+Homoscedasticity (Breusch-Pagan p-value): 0.19595 -> MET
+
+======================================================================
+REGRESSION MODEL FOR: Y4 [Original Scale (No Transform)]
+======================================================================
+--- MODEL SUMMARY (STANDARD OLS) ---
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                     Y4   R-squared:                       0.212
+Model:                            OLS   Adj. R-squared:                  0.176
+Method:                 Least Squares   F-statistic:                     5.915
+Date:                Wed, 28 Oct 2026   Prob (F-statistic):           0.000291
+Time:                        15:10:13   Log-Likelihood:                -361.75
+No. Observations:                  93   AIC:                             733.5
+Df Residuals:                      88   BIC:                             746.2
+Df Model:                           4                                         
+Covariance Type:            nonrobust                                         
+==============================================================================
+                 coef    std err          t      P>|t|      [0.025      0.975]
+------------------------------------------------------------------------------
+const         21.6693      5.096      4.252      0.000      11.541      31.797
+X1             0.4457      0.141      3.160      0.002       0.165       0.726
+X2             0.0113      0.096      0.117      0.907      -0.180       0.202
+X3            -0.2775      0.171     -1.620      0.109      -0.618       0.063
+X4             0.4059      0.129      3.144      0.002       0.149       0.662
+==============================================================================
+Omnibus:                        5.354   Durbin-Watson:                   1.998
+Prob(Omnibus):                  0.069   Jarque-Bera (JB):                5.268
+Skew:                          -0.538   Prob(JB):                       0.0718
+Kurtosis:                       2.549   Cond. No.                         201.
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+
+Standardized Coefficients (Beta Weights):
+  X1: 0.3510
+  X2: 0.0119
+  X3: -0.1813
+  X4: 0.3234
+
+Multicollinearity Max VIF: 1.40 -> MET
+Normality (Jarque-Bera p-value): 0.07179 -> MET
+Homoscedasticity (Breusch-Pagan p-value): 0.26818 -> MET
+
+=========================================================================================================
+FINAL SUMMARY TABLE: REGRESSION MODELS, TRANSFORMATIONS & ASSUMPTIONS
+=========================================================================================================
+Construct        Transformation Applied  R-squared  Adj R-squared  Max VIF  Normality (JB p) Normality Status  Homoscedasticity (BP p) Homoscedasticity Status
+       Y1 Original Scale (No Transform)     0.3698         0.3412      1.4            0.3210              MET                   0.7697                     MET
+       Y2 Original Scale (No Transform)     0.3006         0.2688      1.4            0.0648              MET                   0.0024 MET (Corrected via HC3)
+       Y3 Original Scale (No Transform)     0.3467         0.3170      1.4            0.4812              MET                   0.1959                     MET
+       Y4 Original Scale (No Transform)     0.2119         0.1761      1.4            0.0718              MET                   0.2682                     MET
+=========================================================================================================
