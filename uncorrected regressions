@@ -1,0 +1,61 @@
+import pandas as pd
+import statsmodels.api as sm
+from statsmodels.stats.outliers_influence import variance_inflation_factor
+from statsmodels.stats.diagnostic import het_breuschpagan
+from scipy import stats
+
+# 1. Load the specific sheet from your updated file
+file_path = "mayo25Hdownload.xlsx"
+sheet_name = "regresion mayo '25 (hombres)"
+
+try:
+    df = pd.read_excel(file_path, sheet_name=sheet_name)
+    print(f"Successfully loaded sheet: '{sheet_name}' with {df.shape[0]} rows and {df.shape[1]} columns.\n")
+except Exception as e:
+    print(f"Error loading file/sheet: {e}")
+    exit()
+
+# Define your independent and dependent variables
+# (Update column names below if they differ in your Excel sheet)
+X_cols = ["X1", "X2", "X3", "X4"]
+Y_cols = ["Y1", "Y2", "Y3", "Y4"]
+
+# Prepare design matrix with intercept
+X = sm.add_constant(df[X_cols])
+
+# 2. Iterate through each dependent variable model
+for y in Y_cols:
+    print("=" * 60)
+    print(f"REGRESSION MODEL FOR: {y}")
+    print("=" * 60)
+
+    y_vals = df[y]
+
+    # Fit OLS Model
+    model = sm.OLS(y_vals, X).fit()
+    print(model.summary())
+
+    # --- Assumption 1: Non-Multicollinearity (VIF) ---
+    print("\n[Assumption 1] Multicollinearity Check (VIF):")
+    vif_data = pd.DataFrame()
+    vif_data["Variable"] = X.columns
+    vif_data["VIF"] = [variance_inflation_factor(X.values, i) for i in range(X.shape[1])]
+    print(vif_data.to_string(index=False))
+    print("Rule of thumb: VIF > 5 or 10 indicates high multicollinearity.")
+
+    # --- Assumption 2: Normality of Residuals ---
+    residuals = model.resid
+    jb_stat, jb_pvalue = stats.jarque_bera(residuals)
+    shapiro_stat, shapiro_pvalue = stats.shapiro(residuals)
+
+    print(f"\n[Assumption 2] Normality of Residuals:")
+    print(f"  - Jarque-Bera test p-value: {jb_pvalue:.5f} -> " + ("MET (Normal)" if jb_pvalue > 0.05 else "VIOLATED (Non-normal)"))
+    print(f"  - Shapiro-Wilk test p-value: {shapiro_pvalue:.5f} -> " + ("MET (Normal)" if shapiro_pvalue > 0.05 else "VIOLATED (Non-normal)"))
+
+    # --- Assumption 3: Homoscedasticity ---
+    bp_test = het_breuschpagan(residuals, model.model.exog)
+    bp_pvalue = bp_test[1]
+
+    print(f"\n[Assumption 3] Homoscedasticity (Breusch-Pagan Test):")
+    print(f"  - p-value: {bp_pvalue:.5f} -> " + ("MET (Constant Variance)" if bp_pvalue > 0.05 else "VIOLATED (Heteroscedasticity)"))
+    print("\n")
